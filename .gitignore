@@ -1,0 +1,11 @@
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.HEIC
+*.heic
+__pycache__/
+.DS_Store
+.env
+organized/
