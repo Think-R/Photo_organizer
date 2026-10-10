@@ -1,7 +1,7 @@
 # Photo Organizer
 
 ## The problem
-In my first calculus lecture I had no notebook or other device, so I took a photo of the board each time the professor wrote something new. By the end of the session my gallery held more than 20 photos, and I could not tell which one covered which part of the lesson. Finding a single topic meant opening the photos one by one.
+In my first calculus lecture I had no notebook or other device, so I took a photo of the board each time the professor wrote something new. I thought it was a good and practical way to take notes. By the end of the session my gallery held more than 20 photos, and I could not tell which one covered which part of the lesson. Finding a single topic meant opening the photos one by one and checking their content, which made me avoid going back to my notes.
 
 ## What it does
 The tool reads every image in a folder, asks Claude to name the topic shown in each photo, and sorts the photos into folders named after those topics. If a photo matches a topic that already has a folder, it goes into that folder. Otherwise, a new folder is created. Later, finding the notes on one topic means opening one folder instead of scrolling through the gallery.
@@ -45,3 +45,6 @@ Run `python3 organize.py` from the folder that contains the photos.
 - **Titles can vary between runs**, which can create near-duplicate folders.
 - **Privacy:** every photo is sent to a third-party API (Anthropic). Do not use it on photos you would not want to upload.
 - **There is no interface and no tests yet.** It is a command-line script.
+
+## Status
+This project is work in progress. I am working through the limitations above and expect to find more as I test, and I will add them to the list. The next steps are copying photos instead of moving them, retrying after network errors, and automatic HEIC conversion. After that, I plan to measure accuracy on hand-labeled photos.
