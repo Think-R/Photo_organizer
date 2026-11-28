@@ -19,12 +19,14 @@ Run `python3 organize.py` from the folder that contains the photos.
 
 **Warning:** this version MOVES every supported image in that folder into topic folders, and every existing subfolder is treated as a topic. Run it only on a copy of your photos or in a test folder.
 
+To print the similarity score for every comparison (useful when tuning the threshold), set `DEBUG = True` near the top of `organize.py`.
+
 ## How it works
 1. Existing subfolders are loaded as known topics.
 2. Each image is sent to Claude, which returns a short title (2-5 words).
 3. The title is converted into a vector locally, using the all-MiniLM-L6-v2 model from the sentence-transformers library.
 4. The vector is compared with the vectors of all known topics using cosine similarity. If the best score is above 0.7, the photo joins that topic's folder. Otherwise, a new folder is created with the title as its name.
-5. If a file with the same name already exists in the target folder, the move is skipped and a message is printed.
+5. If a photo matches an existing topic and a file with the same name is already in that folder, the move is skipped and a message is printed. A photo that starts a new topic is moved without this check.
 
 ## Design decisions
 **Local embeddings.** I run the embedding model on my own computer because it is free, needs no second account or API key, and works offline after the first download.
@@ -37,7 +39,7 @@ Run `python3 organize.py` from the folder that contains the photos.
 - **Photos are moved, not copied.** A wrong label leaves a photo in the wrong folder, with no original left in place. A copy mode is planned.
 - **Every subfolder is treated as a topic**, including hidden ones such as `.git`.
 - **HEIC photos are not supported**, and iPhone photos are often HEIC. They must be converted manually first.
-- **The duplicate check compares file names, not content.** Two different photos with the same name are handled by skipping the second, and two identical photos with different names are not detected.
+- **The duplicate check compares file names, not content, and only runs when a photo matches an existing topic.** In that case a second photo with the same name is skipped. A same-name file in a brand-new topic folder would be overwritten without a warning (unlikely, because a repeated title would match the existing folder), and two identical photos with different names are not detected.
 - **No retry on network errors.** A timeout stops the whole run.
 - **Re-running re-labels everything left in the folder**, and each photo is a new paid API call.
 - **Photos are sent in full size** to the API, which is slow and costs more. Resizing is planned.
@@ -48,3 +50,6 @@ Run `python3 organize.py` from the folder that contains the photos.
 
 ## Status
 This project is work in progress. I am working through the limitations above and expect to find more as I test, and I will add them to the list. The next steps are copying photos instead of moving them, retrying after network errors, and automatic HEIC conversion. After that, I plan to measure accuracy on hand-labeled photos.
+
+## License
+MIT. See the `LICENSE` file.
