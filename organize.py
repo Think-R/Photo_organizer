@@ -4,6 +4,8 @@ import os
 from sentence_transformers import SentenceTransformer 
 import shutil
 
+DEBUG = False  # set to True to print similarity scores while tuning the threshold
+
 extension_to_media_type = {
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
@@ -69,14 +71,15 @@ for filename in files:
 
 		for i in range(len(topic_names)):
 			similarity=embed_model.similarity([new_embedding], [topic_embeddings[i]])[0][0]
-			print("DEBUG - comparing to", topic_names[i], "-> similarity:", similarity)
+			if DEBUG:
+				print("comparing to", topic_names[i], "-> similarity:", similarity)
 			if similarity>0.7:
 				matched_topic=topic_names[i]
 				break
 
 		if matched_topic:
 			if os.path.exists(os.path.join(matched_topic, filename)):
-				print("DEBUG - existing topic folder and file exist:", matched_topic, filename)
+				print(f"Skipped {filename}: a file with this name already exists in '{matched_topic}'")
 			else: 
 				os.makedirs(matched_topic, exist_ok=True)
 				shutil.move(filename, os.path.join(matched_topic, filename))
@@ -89,4 +92,3 @@ for filename in files:
 			topic_names.append(new_label)
 			topic_embeddings.append(new_embedding)
 			print(filename, '-> NEW topic created:', new_label)
-
